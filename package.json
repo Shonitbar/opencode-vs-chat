@@ -1,0 +1,99 @@
+{
+  "name": "opencode-chat",
+  "displayName": "opencode Chat",
+  "description": "Native VS Code chat panel for the opencode AI coding agent",
+  "version": "0.1.0",
+  "publisher": "shonitbar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shonitbar/opencode-chat"
+  },
+  "bugs": {
+    "url": "https://github.com/Shonitbar/opencode-chat/issues"
+  },
+  "homepage": "https://github.com/Shonitbar/opencode-chat#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "opencode",
+    "ai",
+    "chat",
+    "assistant",
+    "coding"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "opencode-chat-container",
+          "title": "opencode",
+          "icon": "assets/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "opencode-chat-container": [
+        {
+          "type": "webview",
+          "id": "opencode-chat.chatView",
+          "name": "opencode Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "opencode-chat.newSession",
+        "title": "opencode: New Session"
+      },
+      {
+        "command": "opencode-chat.sendSelection",
+        "title": "opencode: Send Selection to Chat"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "opencode-chat.sendSelection",
+        "key": "ctrl+shift+o",
+        "mac": "cmd+shift+o",
+        "when": "editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "opencode Chat",
+      "properties": {
+        "opencodeChat.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:4096",
+          "description": "Base URL of the running opencode server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "vsce package",
+    "vscode:prepublish": "NODE_ENV=production node esbuild.js",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@opencode-ai/sdk": "^1.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}
